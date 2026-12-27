@@ -4,7 +4,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Student } from '../models/student';
 
-const API_URL = 'http://localhost:8080/api/students';
+const API_URL =
+  'https://student-record-management-system-2ug5.onrender.com/api/students';
 
 @Injectable({ providedIn: 'root' })
 export class StudentService {
@@ -18,8 +19,6 @@ export class StudentService {
   readonly loading = signal(false);
 
   private timer?: ReturnType<typeof setTimeout>;
-
-
 
   loadStudents(): void {
     this.loading.set(true);
@@ -58,22 +57,24 @@ export class StudentService {
     return request.pipe(
       tap({
         next: (savedStudent) => {
-        if (id === undefined) {
-          this.students.update(list => [...list, savedStudent]);
-          this.notify(`${savedStudent.fullName} added`);
-        } else {
-          this.students.update(list =>
-            list.map(s => s.id === id ? savedStudent : s)
-          );
-          this.editing.set(null);
-          this.notify(`${savedStudent.fullName} updated`);
-        }
+          if (id === undefined) {
+            this.students.update(list => [...list, savedStudent]);
+            this.notify(`${savedStudent.fullName} added`);
+          } else {
+            this.students.update(list =>
+              list.map(s => s.id === id ? savedStudent : s)
+            );
+            this.editing.set(null);
+            this.notify(`${savedStudent.fullName} updated`);
+          }
         },
         error: (error) =>
           this.notify(
-            error.status === 409 ? 'That email is already registered.' : 'Could not save student.',
-            true,
-          ),
+            error.status === 409
+              ? 'That email is already registered.'
+              : 'Could not save student.',
+            true
+          )
       })
     );
   }
