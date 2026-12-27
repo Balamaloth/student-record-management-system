@@ -44,9 +44,7 @@ public class SecurityConfig {
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userDetailsService);
-
         provider.setPasswordEncoder(passwordEncoder);
-
         return provider;
     }
 
@@ -70,16 +68,10 @@ public class SecurityConfig {
                     new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authenticationProvider(authenticationProvider())
             .authorizeHttpRequests(auth -> auth
-
-                // Public endpoints
                 .requestMatchers("/", "/error").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-
-                // Protected endpoints
                 .requestMatchers("/api/students/**").authenticated()
-
-                // All other endpoints require authentication
                 .anyRequest().authenticated()
             )
             .addFilterBefore(
@@ -99,7 +91,9 @@ public class SecurityConfig {
             "http://localhost:4200",
             "http://localhost:4201",
             "http://localhost:4202",
-            "http://localhost:65124"
+            "http://localhost:65124",
+            "https://student-management-system-sand.vercel.app",
+            "https://student-record-management-system-sand.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(
