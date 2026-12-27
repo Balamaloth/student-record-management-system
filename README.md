@@ -1,88 +1,95 @@
-# Student Record Management System
+# Student Management System
 
-A full-stack student record management application built with **Angular 21, Spring Boot 4, Spring Security, JWT authentication, and PostgreSQL**.
+A full-stack Student Management System built with **Angular, Spring Boot, Spring Security, JWT Authentication, and PostgreSQL**. The application provides secure authentication and CRUD operations for managing student records through a responsive web interface.
 
-The application provides secure authentication and RESTful APIs for managing student records, including creating, viewing, searching, updating, and deleting student information.
+**Live Application:** https://student-record-management-system-sand.vercel.app/
 
-**Repository:** [BalaMaloth/student-record-management-system](https://github.com/Balamaloth/student-record-management-system)
+**Backend API:** https://student-record-management-system-2ug5.onrender.com
+
+**Repository:** https://github.com/Balamaloth/student-record-management-system
 
 ---
 
-## Overview
+## 1. Project Overview
 
-The Student Record Management System is designed to simplify student data management through a responsive web interface backed by a secure REST API and a relational database.
+The Student Management System is a full-stack web application designed to manage student information through a centralized database.
 
-The application follows a frontend–backend architecture with clear separation of responsibilities:
+The application follows a client-server architecture:
 
-- **Frontend:** Handles user interaction, forms, validation, and API communication.
-- **Backend:** Handles authentication, authorization, business logic, and REST API operations.
-- **Database:** Stores user accounts and student records using PostgreSQL.
+- Angular provides the frontend user interface.
+- Spring Boot exposes REST APIs and handles business logic.
+- Spring Security manages authentication and authorization.
+- JWT provides stateless authentication.
+- PostgreSQL stores user accounts and student records.
+- Render hosts the backend and PostgreSQL database.
+- Vercel hosts the Angular frontend.
 
-## Key Features
+### Core Features
 
-### Authentication and Security
-- JWT-based authentication.
-- Secure password hashing.
-- Spring Security integration.
+- User authentication with email and password.
+- JWT-based session management.
 - Protected student management endpoints.
-- Token-based authorization for API requests.
-
-### Student Management
-- Create new student records.
-- View and retrieve student information.
-- Update existing records.
+- Add new student records.
+- View student records.
+- Update existing student records.
 - Delete student records.
-- Search students by name, email, or course.
-- Input validation and error handling.
-- Duplicate email detection.
+- Duplicate email validation.
+- Dashboard and activity notifications.
+- Centralized cloud database.
+- Responsive frontend interface.
 
-### Application Architecture
-- Angular component-based frontend.
-- Spring Boot layered backend architecture.
-- RESTful API communication.
-- Spring Data JPA for database operations.
-- PostgreSQL relational database.
-- Centralized exception handling.
+## 2. Technology Stack
 
-## Technology Stack
-
-| Layer | Technologies |
+| Layer | Technology |
 |---|---|
-| Frontend | Angular 21, TypeScript, HTML, CSS |
-| Backend | Java 17, Spring Boot 4.2.1 |
-| Security | Spring Security, JWT |
-| Persistence | Spring Data JPA, Hibernate |
+| Frontend | Angular 21 |
+| Language | TypeScript |
+| Styling | CSS / HTML |
+| Backend | Java 17 |
+| Framework | Spring Boot 4.2.1 |
+| Security | Spring Security |
+| Authentication | JWT |
 | Database | PostgreSQL 16 |
-| API | REST, JSON |
-| Build Tools | Maven, npm |
-| Version Control | Git, GitHub |
+| ORM | Spring Data JPA / Hibernate |
+| Build Tool | Maven |
+| Frontend Build | Angular CLI / npm |
+| Version Control | Git |
+| Source Hosting | GitHub |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
+| Database Hosting | Render PostgreSQL |
 
-## Architecture
+## 3. System Architecture
 
 ```text
-                 CLIENT
-                    |
-                    v
-          Angular 21 Application
-                    |
-             HTTP / REST API
-                    |
-                    v
+                 USER
+                   |
+                   v
+          Angular Frontend
+                Vercel
+                   |
+              HTTPS / REST
+                   |
+                   v
           Spring Boot Backend
-                    |
+                Render
+                   |
           Spring Security + JWT
-                    |
-                    v
-             Service Layer
-                    |
-                    v
-          Spring Data JPA
-                    |
-                    v
+                   |
+                   v
+             Spring Data JPA
+                   |
+                   v
              PostgreSQL
+                Render
+                   |
+                   v
+          app_users / students
 ```
 
-## Project Structure
+All users connect to the same deployed backend and PostgreSQL database. Successfully saved records are shared across authorized users.
+
+## 4. Repository Structure
 
 ```text
 student-record-management-system/
@@ -94,71 +101,75 @@ student-record-management-system/
 │   │   │   │   ├── auth/
 │   │   │   │   │   ├── config/
 │   │   │   │   │   ├── controller/
-│   │   │   │   │   ├── dto/
-│   │   │   │   │   ├── entity/
-│   │   │   │   │   ├── repository/
-│   │   │   │   │   └── service/
-│   │   │   │   ├── controller/
-│   │   │   │   ├── entity/
-│   │   │   │   ├── exception/
-│   │   │   │   ├── repository/
-│   │   │   │   └── service/
+│   │   │   │   │   ├── service/
+│   │   │   │   │   └── ...
+│   │   │   │   └── ...
 │   │   │   └── resources/
+│   │   │       └── application.properties
 │   │   └── test/
-│   └── pom.xml
+│   ├── Dockerfile
+│   ├── pom.xml
+│   └── mvnw
 │
 ├── frontend/
 │   ├── src/
 │   │   └── app/
 │   │       ├── auth/
 │   │       ├── components/
-│   │       │   ├── login/
-│   │       │   ├── student-form/
-│   │       │   └── student-list/
 │   │       ├── models/
-│   │       └── services/
+│   │       ├── services/
+│   │       ├── app.routes.ts
+│   │       └── ...
+│   ├── angular.json
 │   ├── package.json
-│   └── angular.json
+│   └── tsconfig.json
 │
 ├── database/
-│   ├── schema.sql
-│   ├── create-user.sql
-│   └── remove-admin-role.sql
 │
 ├── documentation/
-│   ├── API-DOCUMENTATION.md
-│   └── PROJECT-CHANGE-REPORT.md
 │
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-## Prerequisites
+*Note: The tree illustrates the main project organization; individual files may differ as the project evolves.*
 
-Install the following before running the application:
+## 5. Prerequisites
 
-| Software | Required version |
-|---|---|
-| Java JDK | 17 or newer |
-| Node.js | 22 |
-| npm | 11 |
-| PostgreSQL | 16 |
-| Git | Latest stable version |
+Install the following tools before running the project locally:
 
-Verify your installations:
+- Java Development Kit (JDK) 17
+- Node.js and npm
+- Angular CLI
+- PostgreSQL 16
+- pgAdmin 4
+- Git
+- Visual Studio Code or IntelliJ IDEA
+
+Verify installations:
 
 ```bash
 java -version
 node -v
 npm -v
-psql --version
 git --version
 ```
 
-## Installation and Setup
+Verify Maven through the project wrapper:
 
-### 1. Clone the Repository
+```bash
+cd backend
+./mvnw -version
+```
+
+On Windows PowerShell:
+
+```powershell
+.\mvnw.cmd -version
+```
+
+## 6. Clone the Repository
 
 ```bash
 git clone https://github.com/Balamaloth/student-record-management-system.git
@@ -166,264 +177,458 @@ git clone https://github.com/Balamaloth/student-record-management-system.git
 cd student-record-management-system
 ```
 
-### 2. Database Configuration
+## 7. Database Configuration
 
-Create a PostgreSQL database named:
+The application uses PostgreSQL as its persistent data store.
+
+### Create a local database
+
+Open pgAdmin or PostgreSQL Query Tool and execute:
 
 ```sql
 CREATE DATABASE student_db;
 ```
 
-Run the database scripts in the following order.
+The backend uses Hibernate schema management to create/update the required application tables.
 
-**Create the database schema:**
+The deployed Render database contains:
 
-```bash
-psql -U postgres -d student_db -f database/schema.sql
+```text
+student_db_dire
+    |
+    └── public
+         |
+         ├── app_users
+         └── students
 ```
 
-**Apply the user-role configuration:**
+### Database configuration
 
-```bash
-psql -U postgres -d student_db -f database/remove-admin-role.sql
+The backend uses environment variables instead of hardcoding database credentials.
+
+```properties
+spring.application.name=student-management-system
+
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+app.jwt.secret=${JWT_SECRET}
+app.jwt.expiration=${JWT_EXPIRATION:86400000}
 ```
 
-**Create a login account if one does not already exist:**
+For a local PostgreSQL installation, configure:
 
-```bash
-psql -U postgres -d student_db -v email=you@example.com -v password=YourPassword -f database/create-user.sql
+```text
+DB_URL=jdbc:postgresql://localhost:5432/student_db
+DB_USERNAME=your_postgres_username
+DB_PASSWORD=your_postgres_password
+JWT_SECRET=your_secure_secret
+JWT_EXPIRATION=86400000
 ```
 
-Replace the example email and password with your own credentials.
+Never commit actual database credentials or JWT secrets to GitHub.
 
-If using pgAdmin, execute the SQL scripts through its Query Tool. Follow the instructions in the SQL files, and never commit real passwords.
-
-### 3. Backend Configuration
+## 8. Backend Setup
 
 Navigate to the backend directory:
 
-```powershell
+```bash
 cd backend
 ```
 
-Configure the required environment variables in PowerShell:
+### Build the backend
 
-```powershell
-$env:DB_PASSWORD = "your-postgres-password"
-```
-
-Generate a secure JWT secret:
-
-```powershell
-$b = New-Object byte[] 32
-[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
-$env:JWT_SECRET = [Convert]::ToBase64String($b)
-```
-
-Start the Spring Boot application:
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-The backend will start at:
-
-```text
-http://localhost:8080
-```
-
-**Important:** The JWT secret must remain private. Changing it invalidates previously issued tokens. Do not commit database credentials or JWT secrets to GitHub.
-
-### 4. Frontend Configuration
-
-Open another terminal and navigate to the frontend directory:
-
-```powershell
-cd frontend
-```
-
-Install dependencies:
-
-```powershell
-npm ci
-```
-
-Start the Angular development server:
-
-```powershell
-npm start
-```
-
-Open the application:
-
-```text
-http://localhost:4200
-```
-
-The frontend communicates with the Spring Boot backend through HTTP requests.
-
-## REST API Documentation
-
-**Base URL:**
-
-```text
-http://localhost:8080
-```
-
-### Authentication
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/login` | Authenticate a user and receive a JWT |
-
-Example request:
-
-```json
-{
-  "email": "you@example.com",
-  "password": "YourPassword"
-}
-```
-
-### Student Management
-
-All student endpoints require a valid JWT access token.
-
-Include the following HTTP header:
-
-```http
-Authorization: Bearer <your-jwt-token>
-```
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/students` | Retrieve all students |
-| GET | `/api/students?q=text` | Search student records |
-| GET | `/api/students/{id}` | Retrieve a student by ID |
-| POST | `/api/students` | Create a student |
-| PUT | `/api/students/{id}` | Update a student |
-| DELETE | `/api/students/{id}` | Delete a student |
-
-### Student Request Example
-
-```json
-{
-  "fullName": "Asha Rao",
-  "age": 20,
-  "gender": "Female",
-  "course": "Java",
-  "email": "asha@example.com",
-  "phone": "9876543210",
-  "marks": 88
-}
-```
-
-### Validation Rules
-
-- All student fields are required.
-- Age must be between 16 and 100.
-- Phone number must contain exactly 10 digits.
-- Marks must be between 0 and 100.
-- Duplicate student email addresses are rejected.
-
-For detailed request and response information, see [`documentation/API-DOCUMENTATION.md`](documentation/API-DOCUMENTATION.md).
-
-## Testing
-
-### Backend Tests
-
-Run from the backend directory:
-
-```powershell
-.\mvnw.cmd test
-```
-
-The backend tests require a running PostgreSQL database and the required environment variables.
-
-### Frontend Tests
-
-Run from the frontend directory:
-
-```bash
-npx ng test --watch=false
-```
-
-### Production Build
-
-Build the Angular application:
-
-```bash
-npm run build
-```
-
-Build the Spring Boot application:
+Windows:
 
 ```powershell
 .\mvnw.cmd clean package
 ```
 
-## Configuration and Environment Variables
+Linux / macOS:
 
-The backend uses environment variables to avoid hardcoding sensitive configuration.
+```bash
+./mvnw clean package
+```
 
-| Variable | Description |
+### Run the backend
+
+Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Linux / macOS:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Backend local URL:
+
+```text
+http://localhost:8080
+```
+
+The backend exposes REST API endpoints. The root URL does not provide a frontend page.
+
+## 9. Frontend Setup
+
+Open a new terminal.
+
+Navigate to the frontend:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the Angular development server:
+
+```bash
+npm start
+```
+
+If the start script is not configured:
+
+```bash
+npx ng serve
+```
+
+Frontend local URL:
+
+```text
+http://localhost:4200
+```
+
+### Production build
+
+```bash
+npm run build
+```
+
+The production build output is generated under:
+
+```text
+frontend/dist/student-management-ui/
+```
+
+## 10. API Configuration
+
+The Angular application communicates with the deployed Spring Boot backend.
+
+Production backend:
+
+```text
+https://student-record-management-system-2ug5.onrender.com
+```
+
+Authentication API:
+
+```text
+POST /api/auth/login
+```
+
+Student API routes:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/students` | Retrieve students |
+| POST | `/api/students` | Create student |
+| PUT | `/api/students/{id}` | Update student |
+| DELETE | `/api/students/{id}` | Delete student |
+
+Protected API requests use the JWT authorization header:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+The login response contains the authentication token and user information.
+
+## 11. Security Configuration
+
+The backend uses Spring Security and JWT authentication.
+
+Security implementation includes:
+
+- Stateless authentication.
+- Password hashing using BCrypt.
+- JWT-based authorization.
+- Protected student endpoints.
+- Public authentication endpoint.
+- CORS configuration for frontend communication.
+- Unauthorized request handling.
+
+The backend CORS configuration allows the production Vercel frontend and configured local development origins.
+
+Production frontend origin:
+
+```text
+https://student-record-management-system-sand.vercel.app
+```
+
+Do not expose passwords, JWT secrets, or database URLs in public repositories.
+
+## 12. Deployment Configuration
+
+### Frontend — Vercel
+
+Repository:
+
+```text
+Balamaloth/student-record-management-system
+```
+
+Configuration:
+
+| Setting | Value |
 |---|---|
-| `DB_PASSWORD` | PostgreSQL database password |
-| `JWT_SECRET` | Secret used for JWT signing |
-| `JWT_EXPIRATION` | JWT expiration duration in milliseconds |
+| Framework | Angular |
+| Root Directory | `frontend` |
+| Build Command | `npm run build` |
+| Output Directory | `dist/student-management-ui` |
+| Install Command | `npm install` |
+| Branch | `main` |
 
-A template is available in `.env.example`.
+Production URL:
 
-Spring Boot does not automatically load `.env` files. Configure the variables in your environment or hosting platform.
+https://student-record-management-system-sand.vercel.app/
 
-## Security Considerations
+### Backend — Render
 
-- Never commit database passwords or JWT secrets.
-- Use HTTPS for production deployments.
-- Keep secrets in environment variables or a secure secrets manager.
-- Use strong passwords for database and application accounts.
-- Restrict database network access.
-- Protect API endpoints using authentication and authorization.
+Configuration:
 
-## Deployment
-
-The application requires separate hosting for its frontend, backend, and database.
-
-Planned deployment architecture:
-
-| Component | Hosting |
+| Setting | Value |
 |---|---|
-| Angular frontend | Static hosting |
-| Spring Boot backend | Java application hosting |
-| PostgreSQL | Managed PostgreSQL hosting |
+| Service Type | Web Service |
+| Repository | GitHub |
+| Branch | `main` |
+| Runtime | Docker |
+| Root Directory | `backend/` |
+| Dockerfile | `Dockerfile` |
+| Port | `8080` |
 
-Deployment configuration and production URLs will be added once the deployment is completed and verified.
+Backend URL:
 
-## Future Improvements
+https://student-record-management-system-2ug5.onrender.com
 
-Potential enhancements include:
+### Backend environment variables
 
-- Role-based administrative permissions.
-- Pagination and advanced filtering.
-- Dashboard analytics and student statistics.
-- Improved automated integration testing.
-- Docker-based application deployment.
-- CI/CD pipeline using GitHub Actions.
-- Production monitoring and logging.
+Configure these in Render → Backend Service → Environment:
 
-## Author
+```text
+DB_URL
+DB_USERNAME
+DB_PASSWORD
+JWT_SECRET
+JWT_EXPIRATION
+```
 
-**Bala Maloth**
+Example non-secret values:
+
+```text
+DB_URL=jdbc:postgresql://YOUR_INTERNAL_HOST:5432/student_db_dire
+DB_USERNAME=YOUR_DATABASE_USERNAME
+JWT_EXPIRATION=86400000
+```
+
+Use the actual internal database connection details from Render. Never publish the actual password or JWT secret.
+
+### PostgreSQL — Render
+
+Database configuration:
+
+| Setting | Value |
+|---|---|
+| Database | `student_db_dire` |
+| PostgreSQL Version | 16 |
+| Region | Oregon (US West) |
+| Port | `5432` |
+
+The backend and database communicate through Render's internal network.
+
+## 13. Database Verification Using pgAdmin
+
+To inspect student records:
+
+1. Open pgAdmin.
+2. Connect to the Render PostgreSQL server.
+3. Expand `Databases`.
+4. Open `student_db_dire`.
+5. Expand `Schemas → public → Tables`.
+6. Right-click `students`.
+7. Select `View/Edit Data → All Rows`.
+
+Alternatively, execute:
+
+```sql
+SELECT *
+FROM students
+ORDER BY id DESC;
+```
+
+To inspect registered users:
+
+```sql
+SELECT id, email, role, created_at
+FROM app_users
+ORDER BY id DESC;
+```
+
+Do not select or expose the password column.
+
+## 14. Git Commands and Deployment Workflow
+
+Check the current branch and working tree:
+
+```bash
+git status
+```
+
+Add changes:
+
+```bash
+git add .
+```
+
+Commit:
+
+```bash
+git commit -m "describe your changes"
+```
+
+Push to GitHub:
+
+```bash
+git push origin main
+```
+
+The configured hosting services automatically deploy changes from the `main` branch.
+
+Recent deployment milestones:
+
+```text
+0c5a3d7 - fix: allow Vercel frontend through CORS
+4d34239 - fix: connect frontend to deployed backend
+```
+
+After pushing changes:
+
+1. Verify the Render backend deployment.
+2. Verify the Vercel frontend deployment.
+3. Test authentication.
+4. Test student CRUD operations.
+5. Verify database records using pgAdmin.
+
+## 15. Testing
+
+Run backend tests:
+
+```bash
+cd backend
+```
+
+Windows:
+
+```powershell
+.\mvnw.cmd test
+```
+
+Linux / macOS:
+
+```bash
+./mvnw test
+```
+
+Run frontend tests:
+
+```bash
+cd frontend
+npm test
+```
+
+Create a production frontend build:
+
+```bash
+npm run build
+```
+
+## 16. Troubleshooting
+
+| Problem | Possible solution |
+|---|---|
+| Cannot connect to backend | Verify backend deployment and frontend API URL |
+| Invalid email or password | Verify that the account exists and password is correct |
+| CORS error | Verify allowed frontend origins in SecurityConfig |
+| Database connection failure | Check Render database credentials and connection URL |
+| No tables visible in pgAdmin | Refresh Tables and verify the selected database |
+| Unauthorized API request | Check JWT token and authentication status |
+| Vercel 404 | Verify deployment status and project output directory |
+| Slow first backend request | Check whether the Render free service is waking from inactivity |
+
+## 17. Demo Login Credentials
+
+The following are sample credentials for demonstration only. They must correspond to an account actually created in the deployed database.
+
+```text
+Email: bala@gmail.com
+Password: root
+```
+
+**Security:** Do not use `root` as a production password. If these are the actual credentials of a live account, change the password before sharing the README publicly.
+
+## 18. Important Security Practices
+
+- Store secrets in environment variables.
+- Never commit `.env` files containing credentials.
+- Use BCrypt for password storage.
+- Use HTTPS for production communication.
+- Protect all student management endpoints.
+- Validate incoming API requests.
+- Restrict database access to trusted services.
+- Avoid publishing personal student information.
+- Use strong passwords for application accounts.
+- Rotate exposed database credentials.
+
+## 19. Future Improvements
+
+Potential enhancements:
+
+- Role-based administrator and staff permissions.
+- Student search, sorting, and pagination.
+- Export student records to Excel and PDF.
+- Student profile management.
+- Audit logging.
+- Improved automated integration tests.
+- Password reset functionality.
+- Centralized application monitoring.
+
+## 20. Author
+
+**Balakrishna Maloth**
 
 Junior Full Stack Developer
 
-- GitHub: [@Balamaloth](https://github.com/Balamaloth)
-- LinkedIn: [Bala Maloth](https://linkedin.com/in/bala-maloth)
-
-## License
-
-This project is currently available as a public GitHub repository. No separate open-source license has been specified yet.
+- GitHub: https://github.com/Balamaloth
+- LinkedIn: https://linkedin.com/in/bala-maloth
 
 ---
 
-**Built with Java, Angular, Spring Boot, and PostgreSQL.**
+**Project:** Student Management System  
+**Architecture:** Angular + Spring Boot + PostgreSQL  
+**Deployment:** Vercel + Render  
+**Repository:** GitHub
+
