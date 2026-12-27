@@ -1,0 +1,135 @@
+
+<div class="shell" [class.collapsed]="collapsed()">
+  <aside>
+    <button class="brand" (click)="collapsed.set(!collapsed())" aria-label="Toggle sidebar">
+      🎓 <span>SMS</span>
+    </button>
+
+    <nav>
+      @for (n of nav; track n[0]) {
+        <button
+          [class.active]="view() === n[0]"
+          (click)="view.set(n[0])"
+          [attr.aria-label]="n[0]">
+          {{ n[1] }} <span>{{ n[0] }}</span>
+        </button>
+      }
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Student Management System</h1>
+        <p>Welcome, {{ auth.email() }}. Today is {{ today | date: 'fullDate' }}.</p>
+        <p>Role: {{ auth.role() }}</p>
+      </div>
+
+      <button type="button" (click)="logout()">Logout</button>
+
+      <input
+        type="search"
+        placeholder="Search name, email or course"
+        aria-label="Search students"
+        [value]="service.query()"
+        (input)="search($any($event.target).value)" />
+
+      @if (service.query()) {
+        <button (click)="search('')">Clear</button>
+      }
+
+      <button (click)="bell.set(!bell())" aria-label="Notifications">
+        🔔 {{ service.activity().length }}
+      </button>
+
+      @if (bell()) {
+        <ul class="card notes">
+          @for (a of service.activity(); track $index) {
+            <li>{{ a }}</li>
+          } @empty {
+            <li>No activity yet.</li>
+          }
+        </ul>
+      }
+    </header>
+
+    @if (view() === 'Dashboard') {
+      <section class="hero">
+        <div>
+          <h2>Every student, in one place</h2>
+          <p>Register and manage student records easily.</p>
+        </div>
+        <div class="cap" aria-hidden="true">🎓</div>
+      </section>
+
+      <section class="dashboard-layout">
+
+        <!-- LEFT: ADD STUDENT -->
+          <div class="dashboard-form">
+            <app-student-form class="card" />
+          </div>
+
+        <!-- RIGHT: STUDENT SUMMARY -->
+        <section class="card dashboard-preview">
+          <h2>Student Details</h2>
+          <p class="preview-subtitle">A quick overview of registered students.</p>
+
+          @if (service.loading()) {
+            <p>Loading students...</p>
+          } @else if (service.students().length > 0) {
+            <div class="preview-table-wrap">
+              <table class="preview-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Course</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (s of service.students(); track s.id) {
+                    <tr>
+                      <td>{{ s.id }}</td>
+                      <td>{{ s.fullName }}</td>
+                      <td>{{ s.course }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p class="empty">No students registered yet.</p>
+          }
+
+          <button class="primary" (click)="view.set('Students')">
+            View All Students
+          </button>
+        </section>
+
+      </section>
+    }
+
+    @if (view() === 'Students') {
+      @if (service.editing()) {
+        <app-student-form class="card" />
+      }
+
+      <app-student-list class="card" />
+    }
+
+    @if (view() === 'About') {
+      <section class="card">
+        <h2>About</h2>
+        <p>An Angular 21 Student Management System connected to a Spring Boot and PostgreSQL backend.</p>
+      </section>
+    }
+  </main>
+</div>
+
+@if (service.toast(); as t) {
+  <div class="toast" [class.error]="t.error" role="status">
+    {{ t.text }}
+  </div>
+}
+
+

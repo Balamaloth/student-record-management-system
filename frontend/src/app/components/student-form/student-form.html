@@ -1,0 +1,29 @@
+
+<h2>{{ service.editing() ? 'Edit student' : 'Add new student' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @for (f of fields; track f.name) {
+    <label>
+      {{ f.label }}
+
+      <input
+        [type]="f.type"
+        [formControlName]="f.name"
+      />
+
+      @if (form.controls[f.name].invalid && form.controls[f.name].touched) {
+        <small>{{ f.error }}</small>
+      }
+    </label>
+  }
+
+  <div class="actions">
+    <button type="submit" class="primary">
+      {{ service.editing() ? 'Update student' : 'Add student' }}
+    </button>
+
+    <button type="button" (click)="reset()">
+      {{ service.editing() ? 'Cancel' : 'Reset' }}
+    </button>
+  </div>
+</form>

@@ -1,0 +1,123 @@
+
+<div class="bar">
+  <h2>Students ({{ filtered().length }})</h2>
+  <label>Sort by
+    <select #by (change)="sort.set($any(by.value))">
+      <option value="id">ID</option>
+      <option value="fullName">Name</option>
+      <option value="age">Age</option>
+    </select>
+  </label>
+</div>
+
+@if (rows().length) {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Phone</th>
+          <th>Marks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (s of rows(); track s.id) {
+          <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.fullName }}</td>
+            <td>{{ s.email }}</td>
+            <td><span class="badge">{{ s.course }}</span></td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.gender }}</td>
+            <td>{{ s.phone }}</td>
+            <td>{{ s.marks }}</td>
+
+            <td class="actions">
+              <button (click)="viewing.set(s)">View</button>
+
+              <button (click)="edit(s)">Edit</button>
+                <button class="danger" (click)="deleting.set(s)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button
+      [disabled]="current() === 0"
+      (click)="page.set(current() - 1)">
+      Previous
+    </button>
+
+    <span>Page {{ current() + 1 }} of {{ pages() }}</span>
+
+    <button
+      [disabled]="current() + 1 >= pages()"
+      (click)="page.set(current() + 1)">
+      Next
+    </button>
+  </div>
+} @else {
+  <p class="empty">
+    📚<br />
+    {{ service.query() ? 'No students match your search.' : 'No students yet. Add your first one with the form.' }}
+  </p>
+}
+
+@if (viewing(); as s) {
+  <div class="overlay">
+    <div class="modal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Student details">
+
+      <h2>{{ s.fullName }}</h2>
+
+      <p><strong>ID:</strong> {{ s.id }}</p>
+      <p><strong>Full name:</strong> {{ s.fullName }}</p>
+      <p><strong>Email:</strong> {{ s.email }}</p>
+      <p><strong>Course:</strong> {{ s.course }}</p>
+      <p><strong>Age:</strong> {{ s.age }}</p>
+      <p><strong>Gender:</strong> {{ s.gender }}</p>
+      <p><strong>Phone:</strong> {{ s.phone }}</p>
+      <p><strong>Marks:</strong> {{ s.marks }}</p>
+
+      <button class="primary" (click)="viewing.set(null)">
+        Close
+      </button>
+    </div>
+  </div>
+}
+
+@if (deleting(); as s) {
+  <div class="overlay">
+    <div class="modal"
+         role="alertdialog"
+         aria-modal="true"
+         aria-label="Confirm deletion">
+
+      <h2>Delete {{ s.fullName }}?</h2>
+      <p>This cannot be undone.</p>
+
+      <div class="actions">
+        <button class="danger" (click)="confirmDelete(s)">
+          Delete student
+        </button>
+
+        <button (click)="deleting.set(null)">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+}
+

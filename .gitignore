@@ -1,0 +1,28 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Spring Boot local/secret configuration
+**/application-local.properties
+**/application-*.properties
+
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/target/
+**/.angular/
+
+# Logs and backups
+*.log
+*.backup
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
